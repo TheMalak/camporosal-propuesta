@@ -5,3 +5,5 @@ Propuesta visual para Mezcal Campo Rosal (Santiago Matatlán, Oaxaca). **No es e
 Las fotografías pertenecen a Campo Rosal y se usan solo para presentar esta propuesta.
 
 Prototipo de David Tejeda Santos — Full Stack & AI Agentic Developer.
+
+Ver en línea: https://themalak.github.io/camporosal-propuesta/
