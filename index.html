@@ -222,8 +222,23 @@ h3{font-size:1.5rem}
 .aviso-toast{visibility:hidden;position:fixed;left:50%;bottom:1.4rem;transform:translate(-50%,150%);background:var(--carbon);color:var(--cal);padding:.8rem 1.2rem;border-radius:999px;font-size:.9rem;z-index:70;transition:transform .3s ease;max-width:calc(100% - 2rem);text-align:center}
 .aviso-toast.visible{transform:translate(-50%,0);visibility:visible}
 
+
+/* ---------- Movimiento al desplazarse ---------- */
+.anim [data-r]{opacity:0;transform:translateY(24px);transition:opacity .95s cubic-bezier(.2,.7,.2,1),transform .95s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.anim [data-r].visto{opacity:1;transform:none}
+.anim img[data-r]{opacity:1;transform:scale(1.07);clip-path:inset(0 0 100% 0);transition:clip-path 1.25s cubic-bezier(.75,0,.2,1),transform 1.7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.anim img[data-r].visto{clip-path:inset(0 0 0 0);transform:scale(1)}
+.anim .portada img{scale:1.1;transition:scale 2.6s cubic-bezier(.2,.7,.2,1)}
+.anim .portada.arranca img{scale:1}
+.anim .botella{opacity:0;transform:scale(.3);transition:opacity .35s ease,transform .45s cubic-bezier(.3,1.4,.5,1);transition-delay:calc(var(--i,0) * 5ms)}
+.anim .botellas.llena .botella{opacity:1;transform:none}
+.anim .botellas.llena .botella.tuya{transition-delay:0ms}
+
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<script>
+(function(){try{var r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r&&'IntersectionObserver' in window)document.documentElement.classList.add('anim')}catch(e){}})();
+</script>
 </head>
 <body>
 
@@ -525,6 +540,62 @@ h3{font-size:1.5rem}
 <div class="aviso-toast" id="toast" role="status"></div>
 
 <script>
+
+/* Movimiento: aparece al desplazarse */
+(function(){
+  const raiz=document.documentElement;
+  if(!raiz.classList.contains('anim')){ window.crMovimiento=()=>{}; return; }
+  const marca=(sel,paso)=>{ document.querySelectorAll(sel).forEach(grupo=>{ [...grupo.children].forEach((h,k)=>{ h.setAttribute('data-r',''); h.style.setProperty('--d',Math.min(k,6)*(paso||90)+'ms'); }); }); };
+  const uno=(sel,retraso)=>document.querySelectorAll(sel).forEach(e=>{ e.setAttribute('data-r',''); if(retraso) e.style.setProperty('--d',retraso+'ms'); });
+  // Portada
+  marca('.portada .envoltura',140);
+  // Textos
+  uno('.lote-encabezado, .lote h2, .lote .parrafo, .ficha, .leyenda-botellas, .apartar, .nota-apartado');
+  uno('.familia-intro h2'); uno('.familia-intro .parrafo',150);
+  marca('.linaje',110); uno('.retrato figcaption',200);
+  uno('.proceso-cabeza h2'); uno('.proceso-cabeza .parrafo',150);
+  document.querySelectorAll('.paso').forEach(p=>{ [...p.children].forEach((h,k)=>{ if(h.tagName!=='IMG'){ h.setAttribute('data-r',''); h.style.setProperty('--d',(k*80)+'ms'); } }); });
+  uno('.coleccion-cabeza h2'); uno('.coleccion-cabeza .parrafo',150); uno('.linea-titulo');
+  document.querySelectorAll('.productos').forEach(g=>[...g.children].forEach((art,k)=>{ [...art.children].forEach(h=>{ if(h.tagName!=='IMG'){ h.setAttribute('data-r',''); h.style.setProperty('--d',(k*110+150)+'ms'); } }); }));
+  uno('.personaliza h2'); uno('.personaliza .parrafo',120); uno('#formaEtiqueta',240); uno('.botella-dibujo',100);
+  uno('.patio h2'); uno('.patio .parrafo',120); uno('#formaReserva',240);
+  marca('.pie-rejilla',100);
+  // Fotos: revelado tipo cortina
+  document.querySelectorAll('.lote-foto img, .retrato img, .paso img, .producto img, .patio-foto img').forEach(img=>img.setAttribute('data-r',''));
+  document.querySelectorAll('.productos').forEach(g=>[...g.querySelectorAll('img')].forEach((im,k)=>im.style.setProperty('--d',(k*110)+'ms')));
+  document.querySelectorAll('.retrato img').forEach((im,k)=>im.style.setProperty('--d',(k*160)+'ms'));
+
+  const obs=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visto'); obs.unobserve(e.target); } }),{rootMargin:'0px 0px -8% 0px',threshold:.12});
+
+  // Lote: los puntos se llenan y el contador baja de 240 a las disponibles
+  const rej=document.getElementById('botellas'), num=document.getElementById('quedanNum');
+  const obsLote=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; obsLote.disconnect();
+    rej.classList.add('llena'); const fin=parseInt(num.textContent,10), t0=performance.now(), dur=1400;
+    const paso=t=>{ const x=Math.min(1,(t-t0)/dur), ease=1-Math.pow(1-x,3); num.textContent=Math.round(240-(240-fin)*ease); if(x<1) requestAnimationFrame(paso); else num.textContent=fin; };
+    num.textContent='240'; requestAnimationFrame(paso);
+  }),{threshold:.35});
+
+  // Portada: acercamiento lento y paralaje suave
+  const portada=document.querySelector('.portada'), foto=portada.querySelector('img');
+  let pendiente=false;
+  const parallax=()=>{ pendiente=false; const y=window.scrollY, h=portada.offsetHeight; if(y<h) foto.style.translate='0 '+(y*0.22).toFixed(1)+'px'; };
+  window.addEventListener('scroll',()=>{ if(!pendiente){ pendiente=true; requestAnimationFrame(parallax); } },{passive:true});
+
+  let iniciado=false;
+  window.crMovimiento=()=>{ if(iniciado) return; iniciado=true;
+    portada.classList.add('arranca');
+    document.querySelectorAll('[data-r]:not(img)').forEach(el=>obs.observe(el));
+    // Fotos: se precargan antes de llegar y se revelan cuando su contenedor entra en pantalla
+    const fotos=[...document.querySelectorAll('img[data-r]')];
+    const pre=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager'); pre.unobserve(e.target); } }),{rootMargin:'0px 0px 900px 0px'});
+    const ver=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; ver.unobserve(e.target);
+      e.target.querySelectorAll('img[data-r]').forEach(i=>{ const listo=()=>i.classList.add('visto'); if(i.complete&&i.naturalWidth) listo(); else { i.addEventListener('load',listo,{once:true}); i.addEventListener('error',listo,{once:true}); setTimeout(listo,2500); } });
+    }),{rootMargin:'0px 0px -8% 0px',threshold:.1});
+    new Set(fotos.map(i=>i.parentElement)).forEach(c=>{ pre.observe(c); ver.observe(c); });
+    obsLote.observe(rej);
+  };
+})();
+
 (function(){
   const $ = s => document.querySelector(s);
   const dinero = n => '$' + n.toLocaleString('es-MX');
@@ -533,14 +604,14 @@ h3{font-size:1.5rem}
   /* Puerta de edad */
   let ok=false; try{ ok = sessionStorage.getItem('cr-edad')==='si'; }catch(e){}
   const puerta=$('#puertaEdad');
-  if(ok) puerta.hidden=true; else $('#edadSi').focus();
-  $('#edadSi').onclick=()=>{ puerta.hidden=true; try{sessionStorage.setItem('cr-edad','si')}catch(e){} };
+  if(ok){ puerta.hidden=true; requestAnimationFrame(()=>window.crMovimiento&&crMovimiento()); } else $('#edadSi').focus();
+  $('#edadSi').onclick=()=>{ puerta.hidden=true; try{sessionStorage.setItem('cr-edad','si')}catch(e){} window.crMovimiento&&crMovimiento(); };
   $('#edadNo').onclick=()=>{ puerta.querySelector('h2').textContent='Vuelve cuando tengas la edad legal.'; puerta.querySelector('.acciones').remove(); };
 
   /* Lote: 240 botellas, 202 vendidas */
   const TOTAL=240, VENDIDAS=202, rejilla=$('#botellas');
   let quedan=TOTAL-VENDIDAS, apartadas=0, cant=2;
-  for(let i=0;i<TOTAL;i++){ const b=document.createElement('span'); b.className='botella'+(i>=VENDIDAS?' libre':''); rejilla.appendChild(b); }
+  for(let i=0;i<TOTAL;i++){ const b=document.createElement('span'); b.className='botella'+(i>=VENDIDAS?' libre':''); b.style.setProperty('--i',i); rejilla.appendChild(b); }
   const pintaCant=()=>{ $('#cantidad').textContent=cant; };
   $('#menos').onclick=()=>{ cant=Math.max(1,cant-1); pintaCant(); };
   $('#mas').onclick=()=>{ cant=Math.min(6,quedan,cant+1); pintaCant(); };
