@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Campo Rosal · Prototipo de sitio web</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Prototipo de propuesta para Mezcal Campo Rosal. No es el sitio oficial.">
+<meta name="theme-color" content="#231F1D">
+<meta property="og:title" content="Campo Rosal — prototipo de sitio web">
+<meta property="og:description" content="Propuesta de sitio con tienda, lotes limitados, botellas personalizadas y reservas en Casa Patio.">
+<meta property="og:image" content="img/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Albert+Sans:ital,wght@0,300;0,400;0,500;0,700;0,800;1,300&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cal:#ECE9E6;        /* cal de los muros de Casa Patio */
+  --cal-2:#E2DDD7;
+  --cantera:#C9A49A;    /* cantera rosa de la tahona */
+  --cantera-hondo:#A9776B;
+  --agave:#4F6B66;      /* penca de espadín */
+  --adobe:#8A4B32;      /* muro de la cava */
+  --carbon:#231F1D;     /* etiqueta negra */
+  --tinta-suave:#5B534F;
+  --serif:"Gilda Display", "Didot", Georgia, serif;
+  --sans:"Albert Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mide:min(1120px, 100% - 2.5rem);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-weight:400;font-size:1.0625rem;line-height:1.6;color:var(--carbon);background:var(--cal);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cantera-hondo);outline-offset:3px}
+.envoltura{width:var(--mide);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:-.005em}
+h2{font-size:clamp(2.1rem,6vw,3.6rem)}
+h3{font-size:1.5rem}
+.parrafo{max-width:34em}
+.marca{font-family:var(--sans);font-weight:800;letter-spacing:.06em;font-size:1.05rem}
+
+/* ---------- Aviso de prototipo ---------- */
+.aviso{position:sticky;top:0;z-index:40;background:var(--carbon);color:var(--cal);font-size:.78rem;text-align:center;padding:.45rem 1rem;line-height:1.35}
+.aviso strong{font-weight:700;color:var(--cantera)}
+
+/* ---------- Encabezado ---------- */
+.cabecera{position:absolute;top:0;left:0;right:0;z-index:20;color:var(--cal)}
+.cabecera .envoltura{display:flex;align-items:center;justify-content:space-between;padding-block:1.1rem}
+.cabecera nav{display:flex;gap:1.6rem;font-size:.92rem}
+.cabecera nav a{text-decoration:none;opacity:.88}
+.cabecera nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.boton-bolsa{display:flex;align-items:center;gap:.5rem;background:none;border:1px solid rgba(236,233,230,.55);color:var(--cal);border-radius:999px;padding:.42rem .9rem;cursor:pointer;font-size:.9rem}
+.boton-bolsa b{font-weight:700}
+@media (max-width:760px){.cabecera nav{display:none}.portada img{object-position:44% 40%}}
+
+/* ---------- Portada ---------- */
+.portada{position:relative;min-height:min(100svh,920px);display:flex;align-items:flex-end;color:var(--cal);overflow:hidden;background:var(--carbon)}
+.portada img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%}
+.portada::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(35,31,29,.62) 0%,rgba(35,31,29,.2) 45%,rgba(35,31,29,0) 70%),linear-gradient(180deg,rgba(35,31,29,.35) 0%,rgba(35,31,29,0) 25%,rgba(35,31,29,.1) 55%,rgba(35,31,29,.85) 100%)}
+.portada .envoltura{position:relative;z-index:2;padding-bottom:clamp(2.5rem,7vh,5rem)}
+.portada h1{font-size:clamp(2.6rem,8.4vw,6.2rem);max-width:12ch;margin-bottom:1.1rem}
+.portada p{max-width:30em;font-size:1.08rem;opacity:.92;margin-bottom:1.8rem;font-weight:300}
+.acciones{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:999px;padding:.85rem 1.45rem;font-weight:500;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .2s, color .2s}
+.btn-cantera{background:var(--cantera);color:var(--carbon)}
+.btn-cantera:hover{background:#d6b4aa}
+.btn-linea{border-color:currentColor;background:transparent}
+.btn-linea:hover{background:rgba(236,233,230,.12)}
+.btn-carbon{background:var(--carbon);color:var(--cal)}
+.btn-carbon:hover{background:#3a3431}
+
+/* ---------- Lote (pieza central) ---------- */
+.lote{background:var(--carbon);color:var(--cal);padding-block:clamp(4rem,10vw,7rem)}
+.lote-rejilla{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.lote-foto{position:relative;border-radius:2px;overflow:hidden}
+.lote-foto img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.lote-foto figcaption{position:absolute;left:1rem;bottom:1rem;right:1rem;font-size:.8rem;color:var(--cal);opacity:.85}
+.lote-encabezado{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:.4rem}
+.lote-num{font-family:var(--serif);font-size:clamp(4rem,12vw,7.5rem);line-height:.9;color:var(--cantera)}
+.lote h2{margin-bottom:1rem}
+.lote .parrafo{color:#CFC8C2;margin-bottom:1.8rem;font-weight:300}
+.ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:1px;background:rgba(236,233,230,.14);border:1px solid rgba(236,233,230,.14);margin-bottom:2rem}
+.ficha div{background:var(--carbon);padding:.8rem .9rem}
+.ficha dt{font-size:.78rem;color:#A39A94}
+.ficha dd{font-size:1rem}
+.botellas{display:grid;grid-template-columns:repeat(24,1fr);gap:5px;margin-bottom:1rem}
+.botella{aspect-ratio:1;border-radius:50%;background:rgba(236,233,230,.13)}
+.botella.libre{background:var(--cantera)}
+.botella.tuya{background:var(--agave);box-shadow:0 0 0 2px var(--cal) inset;animation:aparece .5s ease both}
+@keyframes aparece{from{transform:scale(.2)}to{transform:scale(1)}}
+.leyenda-botellas{display:flex;flex-wrap:wrap;gap:1.2rem;font-size:.85rem;color:#CFC8C2;margin-bottom:2rem}
+.leyenda-botellas span{display:inline-flex;align-items:center;gap:.45rem}
+.leyenda-botellas i{width:.7rem;height:.7rem;border-radius:50%;display:inline-block}
+.quedan{font-family:var(--serif);font-size:2rem;color:var(--cal)}
+.apartar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.cantidad{display:inline-flex;align-items:center;border:1px solid rgba(236,233,230,.35);border-radius:999px}
+.cantidad button{background:none;border:0;width:2.6rem;height:2.8rem;cursor:pointer;font-size:1.2rem;color:var(--cal)}
+.cantidad output{min-width:2ch;text-align:center;font-weight:500}
+.nota-apartado{font-size:.85rem;color:#A39A94;margin-top:1rem;max-width:34em}
+.confirmacion{margin-top:1.2rem;padding:1rem 1.1rem;border-left:3px solid var(--agave);background:rgba(79,107,102,.18);font-size:.95rem;display:none}
+.confirmacion.visible{display:block}
+@media (max-width:860px){.lote-rejilla{grid-template-columns:1fr}.botellas{grid-template-columns:repeat(20,1fr);gap:4px}}
+
+/* ---------- Familia ---------- */
+.familia{padding-block:clamp(4.5rem,11vw,8rem)}
+.familia-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem 4rem;align-items:end;margin-bottom:3.2rem}
+.familia-intro h2{max-width:11ch}
+.generaciones{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1.05fr);gap:clamp(1rem,3vw,2.5rem);align-items:end}
+.retrato img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:saturate(.92)}
+.retrato figcaption{margin-top:.8rem}
+.retrato figcaption b{display:block;font-family:var(--serif);font-weight:400;font-size:1.35rem}
+.retrato figcaption span{font-size:.9rem;color:var(--tinta-suave)}
+.linaje{list-style:none;border-top:1px solid var(--carbon);align-self:center}
+.linaje li{display:grid;grid-template-columns:4.5rem 1fr;gap:.8rem;padding:.95rem 0;border-bottom:1px solid #C9C2BB}
+.linaje small{font-size:.85rem;color:var(--tinta-suave)}
+.linaje strong{font-weight:500}
+@media (max-width:860px){.familia-intro{grid-template-columns:1fr}.generaciones{grid-template-columns:1fr 1fr}.linaje{grid-column:1/-1;order:3}}
+
+/* ---------- Proceso ---------- */
+.proceso{background:var(--cal-2);padding-block:clamp(4.5rem,11vw,8rem);overflow:hidden}
+.proceso-cabeza{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:2.4rem}
+.pasos{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,31%);gap:1.4rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1.2rem;padding-inline:max(1.25rem, calc((100vw - 1120px) / 2));scroll-padding-inline:max(1.25rem, calc((100vw - 1120px) / 2));scrollbar-width:thin}
+.paso{scroll-snap-align:start}
+.paso img{width:100%;aspect-ratio:4/5;object-fit:cover;margin-bottom:1rem}
+.paso .n{font-family:var(--serif);font-size:1rem;color:var(--adobe)}
+.paso h3{margin:.15rem 0 .45rem}
+.paso p{font-size:.95rem;color:var(--tinta-suave)}
+.paso-texto{background:var(--agave);color:var(--cal);padding:1.6rem;aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:flex-end;margin-bottom:1rem}
+.paso-texto q{font-family:var(--serif);font-size:1.55rem;line-height:1.2;quotes:none}
+@media (max-width:640px){.pasos{grid-auto-columns:78%}}
+
+/* ---------- Colección ---------- */
+.coleccion{padding-block:clamp(4.5rem,11vw,8rem)}
+.coleccion-cabeza{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem 4rem;align-items:end;margin-bottom:3rem}
+.linea-titulo{font-family:var(--serif);font-size:1.6rem;margin:2.6rem 0 1.2rem;display:flex;align-items:baseline;gap:1rem}
+.linea-titulo small{font-family:var(--sans);font-size:.9rem;color:var(--tinta-suave)}
+.productos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4rem 1.6rem}
+.producto img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--cal-2);margin-bottom:1rem}
+.producto h3{font-size:1.45rem;margin-bottom:.2rem}
+.producto .perfil{font-size:.93rem;color:var(--tinta-suave);margin-bottom:.8rem;min-height:3em}
+.producto .pie{display:flex;justify-content:space-between;align-items:center;gap:1rem;border-top:1px solid #C9C2BB;padding-top:.8rem}
+.producto .precio{font-weight:500}
+.producto .precio small{display:block;font-weight:400;font-size:.78rem;color:var(--tinta-suave)}
+.btn-agregar{background:none;border:1px solid var(--carbon);border-radius:999px;padding:.55rem 1rem;cursor:pointer;font-size:.9rem}
+.btn-agregar:hover{background:var(--carbon);color:var(--cal)}
+.btn-agregar.agregado{background:var(--agave);border-color:var(--agave);color:var(--cal)}
+@media (max-width:900px){.productos{grid-template-columns:repeat(2,minmax(0,1fr))}.coleccion-cabeza{grid-template-columns:1fr}}
+@media (max-width:520px){.productos{grid-template-columns:1fr}}
+
+/* ---------- Personalizada ---------- */
+.personaliza{background:var(--cantera);padding-block:clamp(4.5rem,11vw,8rem)}
+.personaliza-rejilla{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,5rem);align-items:center}
+.personaliza h2{margin-bottom:1rem}
+.personaliza .parrafo{margin-bottom:1.8rem}
+.campo{display:block;margin-bottom:1rem}
+.campo span{display:block;font-size:.85rem;margin-bottom:.3rem}
+.campo input,.campo select{width:100%;background:rgba(236,233,230,.55);border:1px solid rgba(35,31,29,.35);border-radius:6px;padding:.75rem .85rem}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.vista-etiqueta{display:flex;justify-content:center}
+.botella-dibujo{position:relative;width:min(300px,78vw);aspect-ratio:300/620}
+.botella-dibujo svg{position:absolute;inset:0;width:100%;height:100%}
+.etiqueta{position:absolute;left:17%;right:17%;top:46%;height:40%;background:#F3EEE6;border:1px solid rgba(35,31,29,.15);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8% 6% 7%;text-align:center}
+.etiqueta .para{font-family:var(--serif);font-size:clamp(1rem,4.2vw,1.3rem);line-height:1.1;word-break:break-word}
+.etiqueta .fecha{font-size:.62rem;color:var(--tinta-suave)}
+.etiqueta .marca{font-size:.7rem}
+.etiqueta .exp{font-size:.56rem;letter-spacing:.04em;color:var(--tinta-suave)}
+@media (max-width:860px){.personaliza-rejilla{grid-template-columns:1fr}.vista-etiqueta{order:-1}}
+
+/* ---------- Casa Patio ---------- */
+.patio{position:relative;color:var(--cal);background:var(--adobe)}
+.patio-rejilla{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.patio-foto img{width:100%;height:100%;object-fit:cover;min-height:420px}
+.patio-texto{padding:clamp(3rem,8vw,6rem) clamp(1.25rem,5vw,4.5rem)}
+.patio h2{margin-bottom:1rem}
+.patio .parrafo{color:#F0DED6;margin-bottom:2rem;font-weight:300}
+.experiencias{border:0;display:grid;gap:.6rem;margin-bottom:1.4rem}
+.experiencia{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.95rem 1.1rem;border:1px solid rgba(236,233,230,.35);border-radius:8px;cursor:pointer}
+.experiencia:has(input:checked){background:rgba(236,233,230,.12);border-color:var(--cal)}
+.experiencia input{accent-color:var(--cantera);margin-right:.6rem}
+.experiencia span small{display:block;font-size:.82rem;opacity:.8}
+.patio .campo input{background:rgba(236,233,230,.1);border-color:rgba(236,233,230,.4);color:var(--cal);color-scheme:dark}
+@media (max-width:860px){.patio-rejilla{grid-template-columns:1fr}.patio-foto img{min-height:0;aspect-ratio:4/3}}
+
+/* ---------- Pie ---------- */
+.pie-sitio{background:var(--carbon);color:#CFC8C2;padding-block:4rem 2rem;font-size:.93rem}
+.pie-rejilla{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;margin-bottom:3rem}
+.pie-sitio .marca{color:var(--cal);font-size:1.3rem;display:block;margin-bottom:.6rem}
+.pie-sitio h4{font-weight:500;color:var(--cal);margin-bottom:.5rem;font-size:.95rem}
+.pie-sitio ul{list-style:none}
+.pie-sitio li{margin-bottom:.3rem}
+.leyenda-legal{border-top:1px solid rgba(236,233,230,.15);padding-top:1.4rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;font-size:.82rem}
+.leyenda-legal strong{color:var(--cal);font-weight:500}
+@media (max-width:760px){.pie-rejilla{grid-template-columns:1fr}}
+
+/* ---------- Bolsa ---------- */
+.bolsa{visibility:hidden;position:fixed;inset:0 0 0 auto;width:min(420px,100%);background:var(--cal);z-index:60;transform:translateX(100%);transition:transform .35s ease;display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(35,31,29,.25)}
+.bolsa.abierta{transform:none;visibility:visible}
+.bolsa header{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 1.4rem;border-bottom:1px solid #C9C2BB}
+.bolsa header h3{font-size:1.5rem}
+.cerrar{background:none;border:0;font-size:1.6rem;cursor:pointer;line-height:1;padding:.2rem .4rem}
+.bolsa-lista{flex:1;overflow:auto;padding:1rem 1.4rem;list-style:none}
+.bolsa-lista li{display:grid;grid-template-columns:56px 1fr auto;gap:.9rem;align-items:center;padding:.8rem 0;border-bottom:1px solid #DAD3CC}
+.bolsa-lista img{width:56px;height:70px;object-fit:cover}
+.bolsa-lista small{display:block;color:var(--tinta-suave)}
+.bolsa-vacia{color:var(--tinta-suave);padding:1rem 0}
+.bolsa footer{padding:1.2rem 1.4rem;border-top:1px solid #C9C2BB}
+.total{display:flex;justify-content:space-between;font-weight:500;margin-bottom:1rem;font-size:1.1rem}
+.pago-demo{font-size:.85rem;color:var(--tinta-suave);margin-top:.8rem}
+.velo{position:fixed;inset:0;background:rgba(35,31,29,.45);z-index:55;opacity:0;pointer-events:none;transition:opacity .3s}
+.velo.visible{opacity:1;pointer-events:auto}
+
+/* ---------- Puerta de edad ---------- */
+.edad{position:fixed;inset:0;z-index:100;background:var(--carbon);color:var(--cal);display:flex;align-items:center;justify-content:center;padding:2rem;text-align:center}
+.edad[hidden]{display:none}
+.edad .marca{font-size:1.4rem;margin-bottom:2.4rem;display:block}
+.edad h2{font-size:clamp(2rem,7vw,3rem);margin-bottom:1.6rem}
+.edad .acciones{justify-content:center;margin-bottom:2rem}
+.edad p{font-size:.82rem;color:#A39A94;max-width:28em;margin-inline:auto}
+
+.aviso-toast{visibility:hidden;position:fixed;left:50%;bottom:1.4rem;transform:translate(-50%,150%);background:var(--carbon);color:var(--cal);padding:.8rem 1.2rem;border-radius:999px;font-size:.9rem;z-index:70;transition:transform .3s ease;max-width:calc(100% - 2rem);text-align:center}
+.aviso-toast.visible{transform:translate(-50%,0);visibility:visible}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="edad" id="puertaEdad" role="dialog" aria-modal="true" aria-labelledby="edadTitulo">
+  <div>
+    <span class="marca">CAMPO ROSAL</span>
+    <h2 id="edadTitulo">¿Eres mayor de 18 años?</h2>
+    <div class="acciones">
+      <button class="btn btn-cantera" id="edadSi">Sí, soy mayor de edad</button>
+      <button class="btn btn-linea" id="edadNo">No</button>
+    </div>
+    <p>Para entrar debes tener la edad legal para consumir alcohol en tu país. El abuso en el consumo de este producto es nocivo para la salud.</p>
+  </div>
+</div>
+
+<div class="aviso"><strong>Prototipo de propuesta.</strong> No es el sitio oficial de Campo Rosal ni procesa pagos; los precios y lotes son de ejemplo.</div>
+
+
+
+<main>
+<section class="portada">
+<header class="cabecera">
+  <div class="envoltura">
+    <span class="marca">CAMPO ROSAL</span>
+    <nav aria-label="Principal">
+      <a href="#lote">Lote disponible</a>
+      <a href="#familia">La familia</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#coleccion">Tienda</a>
+      <a href="#casa-patio">Casa Patio</a>
+    </nav>
+    <button class="boton-bolsa" id="abrirBolsa" aria-label="Abrir bolsa de compra">Bolsa <b id="cuentaBolsa">0</b></button>
+  </div>
+</header>
+  <img src="img/hero.jpg" alt="Hombre con sombrero sostiene una botella de Campo Rosal frente a un campo de agave al atardecer" fetchpriority="high">
+  <div class="envoltura">
+    <h1>Mezcal hecho a mano por la misma familia desde 1920</h1>
+    <p>Santiago Matatlán, Oaxaca. Cuatro generaciones, maguey capón y lotes tan pequeños que cada botella lleva número.</p>
+    <div class="acciones">
+      <a class="btn btn-cantera" href="#lote">Ver el lote disponible</a>
+      <a class="btn btn-linea" href="#familia">Conocer a la familia</a>
+    </div>
+  </div>
+</section>
+
+<section class="lote" id="lote" aria-labelledby="loteTitulo">
+  <div class="envoltura lote-rejilla">
+    <figure class="lote-foto">
+      <img src="img/cempasuchil.jpg" alt="Botella de Campo Rosal Edición Cempasúchil en un altar de Día de Muertos" loading="lazy">
+      <figcaption>Destilado con flores de cempasúchil</figcaption>
+    </figure>
+    <div>
+      <div class="lote-encabezado">
+        <span class="lote-num" aria-hidden="true">07</span>
+        <span class="quedan"><span id="quedanNum">38</span> de 240</span>
+      </div>
+      <h2 id="loteTitulo">Lote 7, Edición Cempasúchil</h2>
+      <p class="parrafo">Espadín de nueve años destilado con flor de cempasúchil, solo para la temporada de Día de Muertos. Cuando se terminan las 240 botellas, no vuelve hasta el próximo año.</p>
+      <dl class="ficha">
+        <div><dt>Maguey</dt><dd>Espadín capón</dd></div>
+        <div><dt>Graduación</dt><dd>40% Alc. Vol.</dd></div>
+        <div><dt>Botella</dt><dd>750 ml</dd></div>
+      </dl>
+      <div class="botellas" id="botellas" role="img" aria-label="Botellas del lote: 202 vendidas, 38 disponibles"></div>
+      <div class="leyenda-botellas">
+        <span><i style="background:rgba(236,233,230,.13)"></i>Vendida</span>
+        <span><i style="background:var(--cantera)"></i>Disponible</span>
+        <span><i style="background:var(--agave);box-shadow:0 0 0 2px var(--cal) inset"></i>Tu apartado</span>
+      </div>
+      <div class="apartar">
+        <div class="cantidad" aria-label="Cantidad de botellas">
+          <button type="button" id="menos" aria-label="Una botella menos">−</button>
+          <output id="cantidad" aria-live="polite">2</output>
+          <button type="button" id="mas" aria-label="Una botella más">+</button>
+        </div>
+        <button class="btn btn-cantera" id="apartarBtn">Apartar con 30% de anticipo</button>
+      </div>
+      <div class="confirmacion" id="confirmacion" role="status"></div>
+      <p class="nota-apartado">El apartado guarda tus botellas numeradas por 72 horas. Si el lote se agota, te avisamos del siguiente por correo.</p>
+    </div>
+  </div>
+</section>
+
+<section class="familia" id="familia" aria-labelledby="familiaTitulo">
+  <div class="envoltura">
+    <div class="familia-intro">
+      <h2 id="familiaTitulo">Cuatro generaciones en el mismo palenque</h2>
+      <p class="parrafo">En Campo Rosal cada botella resulta de decisiones que la familia Santiago ha sostenido por más de un siglo: cultivar su propio maguey, cocerlo con leña y esperar lo que haya que esperar. Hoy lo hacen los hermanos Omar, Rodrigo y Orlando, con la misma receta y el mismo cuidado.</p>
+    </div>
+    <div class="generaciones">
+      <figure class="retrato">
+        <img src="img/primera-generacion.jpg" alt="Fotografía antigua de Rosalino Santiago, primera generación" loading="lazy">
+        <figcaption><b>Rosalino Santiago</b><span>Primera generación</span></figcaption>
+      </figure>
+      <ol class="linaje">
+        <li><small>1920</small><span><strong>Rosalino Santiago</strong> empieza a destilar en Santiago Matatlán.</span></li>
+        <li><small>2.ª</small><span><strong>Anastacio Santiago</strong>, segunda generación.</span></li>
+        <li><small>3.ª</small><span><strong>Francisco Santiago</strong>, tercera generación.</span></li>
+        <li><small>2018</small><span><strong>Omar, Rodrigo y Orlando</strong> registran la marca Campo Rosal.</span></li>
+      </ol>
+      <figure class="retrato">
+        <img src="img/cuarta-generacion.jpg" alt="Omar y Rodrigo Santiago en el palenque, cuarta generación" loading="lazy">
+        <figcaption><b>Omar y Rodrigo Santiago</b><span>Cuarta generación, maestros mezcaleros</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="proceso" id="proceso" aria-labelledby="procesoTitulo">
+  <div class="envoltura proceso-cabeza">
+    <h2 id="procesoTitulo">Del campo a la copa, sin atajos</h2>
+    <p class="parrafo">Seis pasos, los mismos que heredaron de sus abuelos. Desliza para recorrerlos.</p>
+  </div>
+  <div class="pasos" tabindex="0" aria-label="Pasos del proceso artesanal">
+    <article class="paso">
+      <img src="img/quiote.jpg" alt="Quiote de maguey floreciendo en un campo de espadín" loading="lazy">
+      <span class="n">1</span><h3>Solo maguey capón</h3>
+      <p>Cortamos el quiote para que la planta concentre sus azúcares. Espadín de 8 a 9 años, de cultivo propio.</p>
+    </article>
+    <article class="paso">
+      <div class="paso-texto"><q>Horno cónico de piedra y leña de guamúchil.</q></div>
+      <span class="n">2</span><h3>Cocción en tierra</h3>
+      <p>Las piñas se cuecen lento, en pequeños lotes, hasta que el horno les da su dulzor y su humo.</p>
+    </article>
+    <article class="paso">
+      <img src="img/agave.jpg" alt="Penca de agave espadín con montañas al fondo" loading="lazy">
+      <span class="n">3</span><h3>Tahona de cantera rosa</h3>
+      <p>Una rueda de piedra rosa muele el agave cocido.</p>
+    </article>
+    <article class="paso">
+      <div class="paso-texto" style="background:var(--adobe)"><q>Seis días en tinas de pino, con levaduras del propio palenque.</q></div>
+      <span class="n">4</span><h3>Fermentación natural</h3>
+      <p>Sin aceleradores. La temperatura del día decide el ritmo.</p>
+    </article>
+    <article class="paso">
+      <img src="img/alambique.jpg" alt="Alambiques de cobre en el palenque" loading="lazy">
+      <span class="n">5</span><h3>Doble destilación en cobre</h3>
+      <p>Alambiques de 220 litros, hasta catorce horas por destilación.</p>
+    </article>
+    <article class="paso">
+      <img src="img/barricas.jpg" alt="Barricas de roble con la marca Campo Rosal" loading="lazy">
+      <span class="n">6</span><h3>Reposo en vidrio y roble</h3>
+      <p>Más de un año en damajuana de vidrio; el reposado, cuatro meses en roble francés.</p>
+    </article>
+  </div>
+</section>
+
+<section class="coleccion" id="coleccion" aria-labelledby="coleccionTitulo">
+  <div class="envoltura">
+    <div class="coleccion-cabeza">
+      <h2 id="coleccionTitulo">La colección</h2>
+      <p class="parrafo">Dos líneas: la Selección Especial, a 44%, para quien busca estructura y profundidad; y la Edición Clásica, más ligera, para cualquier mesa. Envío a todo México.</p>
+    </div>
+
+    <h3 class="linea-titulo">Selección Especial <small>44% Alc. Vol., 750 ml</small></h3>
+    <div class="productos">
+      <article class="producto">
+        <img src="img/botellas.jpg" alt="Botellas de Campo Rosal Selección Especial frente a un alambique de cobre" loading="lazy" >
+        <h3>Espadín</h3>
+        <p class="perfil">Mineral y sofisticado. Notas herbales, chabacano y agave cocido.</p>
+        <div class="pie"><span class="precio">$890<small>Precio de ejemplo</small></span><button class="btn-agregar" data-id="espadin-se" data-nombre="Espadín, Selección Especial" data-precio="890" data-img="img/botellas.jpg">Agregar</button></div>
+      </article>
+      <article class="producto">
+        <img src="img/reposado-mesa.jpg" alt="Botella de Campo Rosal Reposado en una mesa de Casa Patio" loading="lazy">
+        <h3>Reposado</h3>
+        <p class="perfil">Cuatro meses en roble francés. Miel, frutas deshidratadas y un toque tostado.</p>
+        <div class="pie"><span class="precio">$990<small>Precio de ejemplo</small></span><button class="btn-agregar" data-id="reposado-se" data-nombre="Reposado, Selección Especial" data-precio="990" data-img="img/reposado-mesa.jpg">Agregar</button></div>
+      </article>
+      <article class="producto">
+        <img src="img/primer-ensamble.jpg" alt="Botella de Campo Rosal Primer Ensamble de etiqueta verde" loading="lazy">
+        <h3>Primer Ensamble</h3>
+        <p class="perfil">Herbal y sedoso. Una mezcla de magueyes para paladares curiosos.</p>
+        <div class="pie"><span class="precio">$1,090<small>Precio de ejemplo</small></span><button class="btn-agregar" data-id="ensamble-se" data-nombre="Primer Ensamble, Selección Especial" data-precio="1090" data-img="img/primer-ensamble.jpg">Agregar</button></div>
+      </article>
+    </div>
+
+    <h3 class="linea-titulo">Edición Clásica <small>750, 375 y 50 ml</small></h3>
+    <div class="productos">
+      <article class="producto">
+        <img src="img/copita.jpg" alt="Copita de mezcal sobre una mesa de madera" loading="lazy">
+        <h3>Joven</h3>
+        <p class="perfil">Terroso y versátil. 40% Alc. Vol., para empezar a conocer el mezcal.</p>
+        <div class="pie"><span class="precio">$449<small>750 ml</small></span><button class="btn-agregar" data-id="joven-ec" data-nombre="Joven, Edición Clásica" data-precio="449" data-img="img/copita.jpg">Agregar</button></div>
+      </article>
+      <article class="producto">
+        <img src="img/rosa-alebrije.jpg" alt="Botella de Campo Rosal Rosa junto a un alebrije" loading="lazy">
+        <h3>Rosa</h3>
+        <p class="perfil">Destilado con piña y fresa, teñido con grana cochinilla. 36% Alc. Vol.</p>
+        <div class="pie"><span class="precio">$520<small>Precio de ejemplo</small></span><button class="btn-agregar" data-id="rosa-ec" data-nombre="Rosa, Edición Clásica" data-precio="520" data-img="img/rosa-alebrije.jpg">Agregar</button></div>
+      </article>
+      <article class="producto">
+        <img src="img/cempasuchil.jpg" alt="Botella de Campo Rosal Edición Cempasúchil" loading="lazy">
+        <h3>Cempasúchil</h3>
+        <p class="perfil">Edición de temporada, destilada con flor de cempasúchil. Se vende por lote.</p>
+        <div class="pie"><span class="precio">Lote 7<small>38 botellas</small></span><a class="btn-agregar" href="#lote" style="text-decoration:none">Apartar</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="personaliza" id="personaliza" aria-labelledby="personalizaTitulo">
+  <div class="envoltura personaliza-rejilla">
+    <div>
+      <h2 id="personalizaTitulo">Una botella con su nombre</h2>
+      <p class="parrafo">Para bodas, aniversarios y regalos de empresa. Escribe los nombres y mira la etiqueta; nosotros la imprimimos y embotellamos a mano.</p>
+      <form id="formaEtiqueta" novalidate>
+        <label class="campo"><span>Nombres o empresa</span><input id="nombres" maxlength="40" value="Sebastián &amp; Paloma" autocomplete="off"></label>
+        <div class="dos">
+          <label class="campo"><span>Fecha del evento</span><input id="fechaEvento" type="date" value="2027-04-24"></label>
+          <label class="campo"><span>Botellas</span><select id="piezas"><option>50</option><option selected>100</option><option>150</option><option>200 o más</option></select></label>
+        </div>
+        <label class="campo"><span>Expresión</span><select id="expresion"><option>Espadín Joven</option><option>Rosa</option><option>Reposado</option></select></label>
+        <button type="submit" class="btn btn-carbon">Pedir cotización</button>
+      </form>
+    </div>
+    <div class="vista-etiqueta" aria-live="polite">
+      <div class="botella-dibujo">
+        <svg viewBox="0 0 300 620" aria-hidden="true">
+          <defs><linearGradient id="vidrio" x1="0" x2="1"><stop offset="0" stop-color="#d9d3cd"/><stop offset=".45" stop-color="#f4f1ed"/><stop offset="1" stop-color="#cfc8c1"/></linearGradient></defs>
+          <rect x="122" y="8" width="56" height="62" rx="6" fill="#B07D52"/>
+          <path d="M126 70 h48 v120 c0 30 76 40 76 110 v300 a12 12 0 0 1 -12 12 h-176 a12 12 0 0 1 -12 -12 v-300 c0 -70 76 -80 76 -110z" fill="url(#vidrio)" stroke="#bfb7af"/>
+        </svg>
+        <div class="etiqueta">
+          <span class="exp" id="etqExp">Espadín Joven</span>
+          <span class="para" id="etqNombres">Sebastián &amp; Paloma</span>
+          <span class="fecha" id="etqFecha">24 de abril de 2027</span>
+          <span class="marca">CAMPO ROSAL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="patio" id="casa-patio" aria-labelledby="patioTitulo">
+  <div class="patio-rejilla">
+    <div class="patio-foto"><img src="img/atardecer.jpg" alt="Atardecer sobre un campo de agave en los Valles Centrales de Oaxaca" loading="lazy"></div>
+    <div class="patio-texto">
+      <h2 id="patioTitulo">Ven a Casa Patio</h2>
+      <p class="parrafo">Un recinto en San Mateo Macuilxóchitl, sobre la ruta del mezcal: vivero de agaves silvestres, palenque, mezcalería, cava de ediciones únicas y restaurante.</p>
+      <form id="formaReserva" novalidate>
+        <fieldset class="experiencias">
+          <legend class="sr" style="position:absolute;left:-9999px">Elige una experiencia</legend>
+          <label class="experiencia"><span><input type="radio" name="exp" value="Visita y cata" checked>Visita al palenque y cata<small>2 horas, grupos de hasta 10</small></span><b>$650</b></label>
+          <label class="experiencia"><span><input type="radio" name="exp" value="Comida y maridaje">Comida con maridaje<small>Menú de temporada con 4 mezcales</small></span><b>$1,200</b></label>
+          <label class="experiencia"><span><input type="radio" name="exp" value="Evento privado">Evento privado o boda<small>Cotización a la medida</small></span><b>Cotizar</b></label>
+        </fieldset>
+        <div class="dos">
+          <label class="campo"><span>Fecha</span><input id="fechaVisita" type="date" value="2027-01-16"></label>
+          <label class="campo"><span>Personas</span><input id="personas" type="number" min="1" max="40" value="2"></label>
+        </div>
+        <button type="submit" class="btn btn-cantera">Reservar visita</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pie-sitio">
+  <div class="envoltura">
+    <div class="pie-rejilla">
+      <div>
+        <span class="marca">CAMPO ROSAL</span>
+        <p>Mezcal artesanal. Santiago Matatlán, Oaxaca, capital mundial del mezcal.</p>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="mailto:contacto@camporosal.com">contacto@camporosal.com</a></li>
+          <li><a href="https://wa.link/ki690p">WhatsApp +52 951 170 9353</a></li>
+          <li><a href="https://linktr.ee/camporosalmx">@camporosalmx</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Para negocios</h4>
+        <ul>
+          <li>Mayoreo y distribuidores</li>
+          <li>Fichas técnicas</li>
+          <li>Relaciones de inversión</li>
+        </ul>
+      </div>
+    </div>
+    <div class="leyenda-legal">
+      <strong>El abuso en el consumo de este producto es nocivo para la salud.</strong>
+      <span>Prototipo diseñado por David Tejeda Santos, Full Stack &amp; AI Agentic Developer.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="velo" id="velo"></div>
+<aside class="bolsa" id="bolsa" aria-label="Bolsa de compra" aria-hidden="true">
+  <header><h3>Tu bolsa</h3><button class="cerrar" id="cerrarBolsa" aria-label="Cerrar bolsa">×</button></header>
+  <ul class="bolsa-lista" id="bolsaLista"></ul>
+  <footer>
+    <div class="total"><span>Total</span><span id="bolsaTotal">$0</span></div>
+    <button class="btn btn-carbon" style="width:100%" id="pagarBtn">Pagar</button>
+    <p class="pago-demo">En el sitio real aquí pagas con tarjeta, meses sin intereses, OXXO o transferencia.</p>
+  </footer>
+</aside>
+<div class="aviso-toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const dinero = n => '$' + n.toLocaleString('es-MX');
+  const toast = msg => { const t=$('#toast'); t.textContent=msg; t.classList.add('visible'); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove('visible'),3200); };
+
+  /* Puerta de edad */
+  let ok=false; try{ ok = sessionStorage.getItem('cr-edad')==='si'; }catch(e){}
+  const puerta=$('#puertaEdad');
+  if(ok) puerta.hidden=true; else $('#edadSi').focus();
+  $('#edadSi').onclick=()=>{ puerta.hidden=true; try{sessionStorage.setItem('cr-edad','si')}catch(e){} };
+  $('#edadNo').onclick=()=>{ puerta.querySelector('h2').textContent='Vuelve cuando tengas la edad legal.'; puerta.querySelector('.acciones').remove(); };
+
+  /* Lote: 240 botellas, 202 vendidas */
+  const TOTAL=240, VENDIDAS=202, rejilla=$('#botellas');
+  let quedan=TOTAL-VENDIDAS, apartadas=0, cant=2;
+  for(let i=0;i<TOTAL;i++){ const b=document.createElement('span'); b.className='botella'+(i>=VENDIDAS?' libre':''); rejilla.appendChild(b); }
+  const pintaCant=()=>{ $('#cantidad').textContent=cant; };
+  $('#menos').onclick=()=>{ cant=Math.max(1,cant-1); pintaCant(); };
+  $('#mas').onclick=()=>{ cant=Math.min(6,quedan,cant+1); pintaCant(); };
+  $('#apartarBtn').onclick=()=>{
+    if(quedan<=0){ toast('Este lote se agotó. Te avisaremos del siguiente.'); return; }
+    const n=Math.min(cant,quedan), libres=[...rejilla.querySelectorAll('.botella.libre')];
+    const numeros=[];
+    libres.slice(0,n).forEach((b,k)=>{ b.classList.remove('libre'); b.classList.add('tuya'); b.style.animationDelay=(k*70)+'ms'; numeros.push(VENDIDAS+apartadas+k+1); });
+    apartadas+=n; quedan-=n; $('#quedanNum').textContent=quedan;
+    rejilla.setAttribute('aria-label',`Botellas del lote: ${VENDIDAS} vendidas, ${apartadas} apartadas por ti, ${quedan} disponibles`);
+    const anticipo=Math.round(n*690*0.3);
+    const c=$('#confirmacion'); c.classList.add('visible');
+    c.innerHTML=`<strong>Apartaste ${n} ${n===1?'botella':'botellas'}: ${numeros.map(x=>'n.º '+x).join(', ')} de 240.</strong><br>Anticipo de ejemplo: ${dinero(anticipo)}. En el sitio real aquí se paga y te llega la confirmación por correo y WhatsApp.`;
+    cant=Math.min(cant,Math.max(1,quedan)); pintaCant();
+  };
+
+  /* Bolsa */
+  const bolsa=[]; const lista=$('#bolsaLista');
+  const abrir=()=>{ $('#bolsa').classList.add('abierta'); $('#bolsa').setAttribute('aria-hidden','false'); $('#velo').classList.add('visible'); $('#cerrarBolsa').focus(); };
+  const cerrar=()=>{ $('#bolsa').classList.remove('abierta'); $('#bolsa').setAttribute('aria-hidden','true'); $('#velo').classList.remove('visible'); };
+  const pinta=()=>{
+    const n=bolsa.reduce((s,x)=>s+x.n,0); $('#cuentaBolsa').textContent=n;
+    lista.innerHTML = bolsa.length ? bolsa.map(x=>`<li><img src="${x.img}" alt=""><span>${x.nombre}<small>${x.n} × ${dinero(x.precio)}</small></span><b>${dinero(x.n*x.precio)}</b></li>`).join('') : '<li class="bolsa-vacia" style="display:block">Tu bolsa está vacía. Agrega una botella de la colección.</li>';
+    $('#bolsaTotal').textContent=dinero(bolsa.reduce((s,x)=>s+x.n*x.precio,0));
+  };
+  document.querySelectorAll('button.btn-agregar').forEach(btn=>btn.addEventListener('click',()=>{
+    const d=btn.dataset, ya=bolsa.find(x=>x.id===d.id);
+    if(ya) ya.n++; else bolsa.push({id:d.id,nombre:d.nombre,precio:+d.precio,img:d.img,n:1});
+    btn.textContent='Agregado'; btn.classList.add('agregado'); setTimeout(()=>{btn.textContent='Agregar';btn.classList.remove('agregado')},1600);
+    pinta(); toast(d.nombre+' está en tu bolsa.');
+  }));
+  $('#abrirBolsa').onclick=()=>{ pinta(); abrir(); };
+  $('#cerrarBolsa').onclick=cerrar; $('#velo').onclick=cerrar;
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') cerrar(); });
+  $('#pagarBtn').onclick=()=>{ if(!bolsa.length){toast('Agrega una botella para pagar.');return;} toast('Prototipo: aquí se abriría el pago seguro.'); };
+  pinta();
+
+  /* Etiqueta personalizada */
+  const meses=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  const fechaLarga=v=>{ if(!v) return ''; const [y,m,d]=v.split('-').map(Number); return `${d} de ${meses[m-1]} de ${y}`; };
+  const etq=()=>{ $('#etqNombres').textContent=$('#nombres').value.trim()||'Sus nombres aquí'; $('#etqFecha').textContent=fechaLarga($('#fechaEvento').value); $('#etqExp').textContent=$('#expresion').value; };
+  ['#nombres','#fechaEvento','#expresion'].forEach(s=>$(s).addEventListener('input',etq));
+  $('#formaEtiqueta').onsubmit=e=>{ e.preventDefault(); toast(`Cotización de ${$('#piezas').value} botellas enviada (prototipo).`); };
+
+  /* Reserva */
+  $('#formaReserva').onsubmit=e=>{ e.preventDefault(); const x=document.querySelector('input[name=exp]:checked').value; toast(`${x} para ${$('#personas').value} el ${fechaLarga($('#fechaVisita').value)}: reservado (prototipo).`); };
+})();
+</script>
+</body>
+</html>
