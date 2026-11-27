@@ -10,10 +10,16 @@
 <meta property="og:title" content="Campo Rosal — prototipo de sitio web">
 <meta property="og:description" content="Propuesta de sitio con tienda, lotes limitados, botellas personalizadas y reservas en Casa Patio.">
 <meta property="og:image" content="img/hero.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Albert+Sans:ital,wght@0,300;0,400;0,500;0,700;0,800;1,300&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/gilda-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/albert-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero-movil.jpg" as="image" media="(max-width: 600px)">
 <style>
+@font-face{font-family:"Gilda Display";src:url(fonts/gilda-display-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Albert Sans";src:url(fonts/albert-sans-latin-300-normal.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Albert Sans";src:url(fonts/albert-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Albert Sans";src:url(fonts/albert-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Albert Sans";src:url(fonts/albert-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Albert Sans";src:url(fonts/albert-sans-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
 :root{
   --cal:#ECE9E6;        /* cal de los muros de Casa Patio */
   --cal-2:#E2DDD7;
@@ -53,13 +59,14 @@ h3{font-size:1.5rem}
 .cabecera nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
 .boton-bolsa{display:flex;align-items:center;gap:.5rem;background:none;border:1px solid rgba(236,233,230,.55);color:var(--cal);border-radius:999px;padding:.42rem .9rem;cursor:pointer;font-size:.9rem}
 .boton-bolsa b{font-weight:700}
-@media (max-width:760px){.cabecera nav{display:none}.portada img{object-position:44% 40%}}
+@media (max-width:760px){.cabecera nav{display:none}}
 
 /* ---------- Portada ---------- */
 .portada{position:relative;min-height:min(100svh,920px);display:flex;align-items:flex-end;color:var(--cal);overflow:hidden;background:var(--carbon)}
 .portada img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%}
 .portada::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(35,31,29,.62) 0%,rgba(35,31,29,.2) 45%,rgba(35,31,29,0) 70%),linear-gradient(180deg,rgba(35,31,29,.35) 0%,rgba(35,31,29,0) 25%,rgba(35,31,29,.1) 55%,rgba(35,31,29,.85) 100%)}
-.portada .envoltura{position:relative;z-index:2;padding-bottom:clamp(2.5rem,7vh,5rem)}
+.portada-texto{position:relative;z-index:2;padding-bottom:clamp(2.5rem,7vh,5rem)}
+.portada-foto{position:absolute;inset:0;display:block}
 .portada h1{font-size:clamp(2.6rem,8.4vw,6.2rem);max-width:12ch;margin-bottom:1.1rem}
 .portada p{max-width:30em;font-size:1.08rem;opacity:.92;margin-bottom:1.8rem;font-weight:300}
 .acciones{display:flex;flex-wrap:wrap;gap:.8rem}
@@ -70,6 +77,30 @@ h3{font-size:1.5rem}
 .btn-linea:hover{background:rgba(236,233,230,.12)}
 .btn-carbon{background:var(--carbon);color:var(--cal)}
 .btn-carbon:hover{background:#3a3431}
+
+
+/* ---------- Portada en teléfono (iPhone 17 Pro: 402 pt de ancho) ---------- */
+@media (max-width:600px){
+  body{-webkit-tap-highlight-color:transparent}
+  .aviso{font-size:.72rem;padding:.4rem max(1rem,env(safe-area-inset-left))}
+  .portada{min-height:0;height:calc(100svh - var(--aviso,40px));max-height:none;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch}
+  .portada-foto{position:absolute;inset:0 0 auto 0;height:calc(100% - 16.5rem)}
+  .portada img{object-position:50% 62%}
+  .portada::after{background:linear-gradient(180deg,rgba(35,31,29,.55) 0%,rgba(35,31,29,0) 18%,rgba(35,31,29,0) calc(100% - 26rem),rgba(35,31,29,.72) calc(100% - 19rem),var(--carbon) calc(100% - 15.5rem),var(--carbon) 100%)}
+  .cabecera .envoltura{padding-block:.95rem;width:auto;margin-inline:max(1.25rem,env(safe-area-inset-left)) max(1.25rem,env(safe-area-inset-right))}
+  .cabecera .marca{font-size:.98rem;letter-spacing:.07em}
+  .boton-bolsa{padding:.38rem .85rem;font-size:.85rem}
+  .portada-texto{width:auto;margin-inline:max(1.25rem,env(safe-area-inset-left)) max(1.25rem,env(safe-area-inset-right));padding-bottom:max(1.5rem,calc(env(safe-area-inset-bottom) + .75rem))}
+  .portada h1{font-size:2.45rem;line-height:1.04;letter-spacing:-.01em;max-width:none;margin-bottom:.85rem;text-wrap:balance}
+  .portada p{font-size:1rem;line-height:1.5;margin-bottom:1.35rem;max-width:none;text-wrap:pretty}
+  .portada .acciones{display:grid;grid-template-columns:1fr;gap:.6rem}
+  .portada .btn{width:100%;min-height:3.1rem;padding-block:.8rem;font-size:1rem}
+}
+@media (max-width:600px) and (max-height:700px){
+  .portada h1{font-size:2.15rem}
+  .portada p{font-size:.95rem;margin-bottom:1.1rem}
+  .portada-foto{height:calc(100% - 14rem)}
+}
 
 /* ---------- Lote (pieza central) ---------- */
 .lote{background:var(--carbon);color:var(--cal);padding-block:clamp(4rem,10vw,7rem)}
@@ -223,16 +254,11 @@ h3{font-size:1.5rem}
 .aviso-toast.visible{transform:translate(-50%,0);visibility:visible}
 
 
-/* ---------- Movimiento al desplazarse ---------- */
-.anim [data-r]{opacity:0;transform:translateY(24px);transition:opacity .95s cubic-bezier(.2,.7,.2,1),transform .95s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
-.anim [data-r].visto{opacity:1;transform:none}
-.anim img[data-r]{opacity:1;transform:scale(1.07);clip-path:inset(0 0 100% 0);transition:clip-path 1.25s cubic-bezier(.75,0,.2,1),transform 1.7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
-.anim img[data-r].visto{clip-path:inset(0 0 0 0);transform:scale(1)}
-.anim .portada img{scale:1.1;transition:scale 2.6s cubic-bezier(.2,.7,.2,1)}
+/* ---------- Movimiento: solo en la portada ---------- */
+.anim .portada img{scale:1.08;transition:scale 2.4s cubic-bezier(.2,.7,.2,1)}
 .anim .portada.arranca img{scale:1}
-.anim .botella{opacity:0;transform:scale(.3);transition:opacity .35s ease,transform .45s cubic-bezier(.3,1.4,.5,1);transition-delay:calc(var(--i,0) * 5ms)}
-.anim .botellas.llena .botella{opacity:1;transform:none}
-.anim .botellas.llena .botella.tuya{transition-delay:0ms}
+.anim .portada [data-r]{opacity:0;transform:translateY(18px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.anim .portada.arranca [data-r]{opacity:1;transform:none}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -273,8 +299,11 @@ h3{font-size:1.5rem}
     <button class="boton-bolsa" id="abrirBolsa" aria-label="Abrir bolsa de compra">Bolsa <b id="cuentaBolsa">0</b></button>
   </div>
 </header>
-  <img src="img/hero.jpg" alt="Hombre con sombrero sostiene una botella de Campo Rosal frente a un campo de agave al atardecer" fetchpriority="high">
-  <div class="envoltura">
+  <picture class="portada-foto">
+    <source media="(max-width: 600px)" srcset="img/hero-movil.jpg" width="750" height="1365">
+    <img src="img/hero.jpg" width="1600" height="1066" alt="Hombre con sombrero sostiene una botella de Campo Rosal frente a un campo de agave al atardecer" fetchpriority="high">
+  </picture>
+  <div class="envoltura portada-texto">
     <h1>Mezcal hecho a mano por la misma familia desde 1920</h1>
     <p>Santiago Matatlán, Oaxaca. Cuatro generaciones, maguey capón y lotes tan pequeños que cada botella lleva número.</p>
     <div class="acciones">
@@ -541,59 +570,18 @@ h3{font-size:1.5rem}
 
 <script>
 
-/* Movimiento: aparece al desplazarse */
+/* Movimiento: solo la portada */
 (function(){
-  const raiz=document.documentElement;
+  const raiz=document.documentElement, portada=document.querySelector('.portada');
+  // Alto exacto de la franja de aviso para que la portada llene la pantalla
+  const aviso=document.querySelector('.aviso');
+  const mide=()=>raiz.style.setProperty('--aviso',aviso.offsetHeight+'px');
+  mide(); window.addEventListener('resize',mide,{passive:true});
   if(!raiz.classList.contains('anim')){ window.crMovimiento=()=>{}; return; }
-  const marca=(sel,paso)=>{ document.querySelectorAll(sel).forEach(grupo=>{ [...grupo.children].forEach((h,k)=>{ h.setAttribute('data-r',''); h.style.setProperty('--d',Math.min(k,6)*(paso||90)+'ms'); }); }); };
-  const uno=(sel,retraso)=>document.querySelectorAll(sel).forEach(e=>{ e.setAttribute('data-r',''); if(retraso) e.style.setProperty('--d',retraso+'ms'); });
-  // Portada
-  marca('.portada .envoltura',140);
-  // Textos
-  uno('.lote-encabezado, .lote h2, .lote .parrafo, .ficha, .leyenda-botellas, .apartar, .nota-apartado');
-  uno('.familia-intro h2'); uno('.familia-intro .parrafo',150);
-  marca('.linaje',110); uno('.retrato figcaption',200);
-  uno('.proceso-cabeza h2'); uno('.proceso-cabeza .parrafo',150);
-  document.querySelectorAll('.paso').forEach(p=>{ [...p.children].forEach((h,k)=>{ if(h.tagName!=='IMG'){ h.setAttribute('data-r',''); h.style.setProperty('--d',(k*80)+'ms'); } }); });
-  uno('.coleccion-cabeza h2'); uno('.coleccion-cabeza .parrafo',150); uno('.linea-titulo');
-  document.querySelectorAll('.productos').forEach(g=>[...g.children].forEach((art,k)=>{ [...art.children].forEach(h=>{ if(h.tagName!=='IMG'){ h.setAttribute('data-r',''); h.style.setProperty('--d',(k*110+150)+'ms'); } }); }));
-  uno('.personaliza h2'); uno('.personaliza .parrafo',120); uno('#formaEtiqueta',240); uno('.botella-dibujo',100);
-  uno('.patio h2'); uno('.patio .parrafo',120); uno('#formaReserva',240);
-  marca('.pie-rejilla',100);
-  // Fotos: revelado tipo cortina
-  document.querySelectorAll('.lote-foto img, .retrato img, .paso img, .producto img, .patio-foto img').forEach(img=>img.setAttribute('data-r',''));
-  document.querySelectorAll('.productos').forEach(g=>[...g.querySelectorAll('img')].forEach((im,k)=>im.style.setProperty('--d',(k*110)+'ms')));
-  document.querySelectorAll('.retrato img').forEach((im,k)=>im.style.setProperty('--d',(k*160)+'ms'));
-
-  const obs=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visto'); obs.unobserve(e.target); } }),{rootMargin:'0px 0px -8% 0px',threshold:.12});
-
-  // Lote: los puntos se llenan y el contador baja de 240 a las disponibles
-  const rej=document.getElementById('botellas'), num=document.getElementById('quedanNum');
-  const obsLote=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; obsLote.disconnect();
-    rej.classList.add('llena'); const fin=parseInt(num.textContent,10), t0=performance.now(), dur=1400;
-    const paso=t=>{ const x=Math.min(1,(t-t0)/dur), ease=1-Math.pow(1-x,3); num.textContent=Math.round(240-(240-fin)*ease); if(x<1) requestAnimationFrame(paso); else num.textContent=fin; };
-    num.textContent='240'; requestAnimationFrame(paso);
-  }),{threshold:.35});
-
-  // Portada: acercamiento lento y paralaje suave
-  const portada=document.querySelector('.portada'), foto=portada.querySelector('img');
-  let pendiente=false;
-  const parallax=()=>{ pendiente=false; const y=window.scrollY, h=portada.offsetHeight; if(y<h) foto.style.translate='0 '+(y*0.22).toFixed(1)+'px'; };
-  window.addEventListener('scroll',()=>{ if(!pendiente){ pendiente=true; requestAnimationFrame(parallax); } },{passive:true});
-
+  const piezas=[...portada.querySelectorAll('.cabecera .envoltura > *, .portada-texto > *')];
+  let t=0; piezas.forEach(el=>{ el.setAttribute('data-r',''); const enCab=!!el.closest('.cabecera'); el.style.setProperty('--d',(enCab?120:220+(t++)*140)+'ms'); });
   let iniciado=false;
-  window.crMovimiento=()=>{ if(iniciado) return; iniciado=true;
-    portada.classList.add('arranca');
-    document.querySelectorAll('[data-r]:not(img)').forEach(el=>obs.observe(el));
-    // Fotos: se precargan antes de llegar y se revelan cuando su contenedor entra en pantalla
-    const fotos=[...document.querySelectorAll('img[data-r]')];
-    const pre=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager'); pre.unobserve(e.target); } }),{rootMargin:'0px 0px 900px 0px'});
-    const ver=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; ver.unobserve(e.target);
-      e.target.querySelectorAll('img[data-r]').forEach(i=>{ const listo=()=>i.classList.add('visto'); if(i.complete&&i.naturalWidth) listo(); else { i.addEventListener('load',listo,{once:true}); i.addEventListener('error',listo,{once:true}); setTimeout(listo,2500); } });
-    }),{rootMargin:'0px 0px -8% 0px',threshold:.1});
-    new Set(fotos.map(i=>i.parentElement)).forEach(c=>{ pre.observe(c); ver.observe(c); });
-    obsLote.observe(rej);
-  };
+  window.crMovimiento=()=>{ if(iniciado) return; iniciado=true; requestAnimationFrame(()=>portada.classList.add('arranca')); };
 })();
 
 (function(){
